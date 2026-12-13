@@ -7,6 +7,10 @@ from app.db.session import engine
 
 app = FastAPI(title=settings.APP_NAME)
 
+from app.api.routes.auth import router as auth_router
+
+app.include_router(auth_router)
+
 
 @app.get("/")
 def root():
